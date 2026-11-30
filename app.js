@@ -292,6 +292,9 @@ function startDownload(body) {
   const quality = QUALITY_FORMATS[body.quality] ? body.quality : '720';
   const folder = (body.folder || '').trim() || defaultFolder();
   const browser = VALID_BROWSERS.has(body.browser) ? body.browser : '';
+  const profile = String(body.browserProfile || '').trim().slice(0, 300);
+  const safeProfile = /^[A-Za-z0-9 _.\\:/()\-]+$/.test(profile) ? profile : '';
+  const browserArg = browser ? (safeProfile ? browser + ':' + safeProfile : browser) : '';
 
   let parsed;
   try { parsed = new URL(url); } catch (e) { return { error: 'URL tidak valid' }; }
@@ -327,7 +330,7 @@ function startDownload(body) {
     '--newline',
     '--no-playlist',
     '--ignore-config',
-    ...(browser ? ['--cookies-from-browser', browser] : []),
+    ...(browserArg ? ['--cookies-from-browser', browserArg] : []),
     '--js-runtimes', 'node',
     '--merge-output-format', 'mp4',
     '--ffmpeg-location', path.dirname(ffmpegPath),
@@ -337,7 +340,8 @@ function startDownload(body) {
   ];
 
   log('Kualitas: ' + quality + (quality === 'best' ? '' : 'p') + ' | Folder: ' + folder);
-  if (browser) log('Browser cookies: ' + browser);
+  if (browserArg) log('Browser cookies: ' + browser);
+  if (browserArg && safeProfile) log('Profil Firefox: ' + safeProfile);
 
   child = spawn(YTDLP, args, { windowsHide: true });
 

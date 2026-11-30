@@ -91,6 +91,8 @@ README.md / LICENSE / THIRD_PARTY_NOTICES.md
 
 Jika aplikasi dipindah/install ke folder lain, instance lama yang masih berjalan akan terdeteksi (halaman utama tidak merespons) dan dimatikan otomatis saat aplikasi dibuka, sehingga port 7777 selalu dipakai oleh instalasi aktif.
 
+Untuk memisahkan akun: buka `about:profiles` di Firefox, buat profil baru, login YouTube hanya di profil itu, lalu isi nama/path profil tersebut di kolom yang muncul setelah memilih **Firefox** pada "Cookies browser". Cookie Firefox tetap dibaca lokal dan tidak dikirim ke mana pun.
+
 ### Penafian
 
 Aplikasi ini hanya untuk mengunduh konten yang Anda miliki atau memiliki izin untuk mengunduhnya. Patuhi Syarat Layanan platform sumber video dan peraturan hak cipta yang berlaku. Penulis tidak bertanggung jawab atas penyalahgunaan atau pelanggaran oleh pengguna. Rincian lisensi pihak ketiga ada di `THIRD_PARTY_NOTICES.md`.
@@ -183,6 +185,8 @@ README.md / LICENSE / THIRD_PARTY_NOTICES.md
 `yt-dlp.exe` and the compiled installer are intentionally excluded from git (`.gitignore`); `setup.bat` recreates the tool on a fresh clone. FFmpeg is detected from `PATH`, winget install locations, or the `bin/` folder.
 
 If the app is moved or reinstalled to another folder, a stale running instance (whose main page no longer responds) is detected and terminated automatically on startup, so port 7777 is always used by the active installation.
+
+To keep accounts separate: open `about:profiles` in Firefox, create a new profile, sign in to YouTube only in that profile, then enter its name/path in the field shown after selecting **Firefox** under "Browser cookies". Firefox cookies are still read locally and never uploaded.
 
 ### Disclaimer
 

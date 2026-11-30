@@ -310,7 +310,7 @@
       </div>
       <div>
         <label for="browser" data-i18n="lblBrowser">Cookies browser (jika video minta login)</label>
-        <select id="browser">
+        <select id="browser" onchange="toggleBrowserProfile()">
           <option value="" selected data-i18n="browserNone">Mati</option>
           <option value="chrome" data-i18n="browserChrome">Chrome</option>
           <option value="edge" data-i18n="browserEdge">Edge</option>
@@ -319,6 +319,7 @@
           <option value="opera" data-i18n="browserOpera">Opera</option>
           <option value="vivaldi" data-i18n="browserVivaldi">Vivaldi</option>
         </select>
+        <input id="browserProfile" type="text" data-i18n-placeholder="browserProfilePlaceholder" placeholder="Nama/path profil Firefox (opsional)" spellcheck="false" style="margin-top:8px;display:none">
       </div>
     </div>
     <div class="btns">
@@ -365,7 +366,7 @@ const I18N = {
     lblUrl: 'URL Video YouTube', urlPlaceholder: 'https://www.youtube.com/watch?v=...',
     lblQuality: 'Kualitas', q2160: '2160p 4K Ultra HD (file besar)', q720: '720p HD (disarankan untuk TV)', qBest: 'Kualitas terbaik',
     lblFolder: 'Folder tujuan (kosongkan = folder hasil instalasi)',
-    lblBrowser: 'Cookies browser (jika video minta login)', browserNone: 'Mati',
+    lblBrowser: 'Cookies browser (jika video minta login)', browserNone: 'Mati', browserProfilePlaceholder: 'Nama/path profil Firefox (opsional)',
     browserChrome: 'Chrome', browserEdge: 'Edge', browserFirefox: 'Firefox', browserBrave: 'Brave', browserOpera: 'Opera', browserVivaldi: 'Vivaldi',
     btnDownload: 'Download MP4 untuk TV', btnCancel: 'Batalkan',
     phaseInit: 'Menyiapkan...',
@@ -393,7 +394,7 @@ const I18N = {
     lblUrl: 'YouTube video URL', urlPlaceholder: 'https://www.youtube.com/watch?v=...',
     lblQuality: 'Quality', q2160: '2160p 4K Ultra HD (large file)', q720: '720p HD (recommended for TV)', qBest: 'Best quality',
     lblFolder: 'Destination folder (blank = folder chosen at install)',
-    lblBrowser: 'Browser cookies (if a video asks for login)', browserNone: 'Off',
+    lblBrowser: 'Browser cookies (if a video asks for login)', browserNone: 'Off', browserProfilePlaceholder: 'Firefox profile name/path (optional)',
     browserChrome: 'Chrome', browserEdge: 'Edge', browserFirefox: 'Firefox', browserBrave: 'Brave', browserOpera: 'Opera', browserVivaldi: 'Vivaldi',
     btnDownload: 'Download MP4 for TV', btnCancel: 'Cancel',
     phaseInit: 'Preparing...',
@@ -455,6 +456,7 @@ const I18N = {
       'yt-dlp terupdate ke versi ': 'yt-dlp updated to version ',
       'Kualitas: ': 'Quality: ',
       'Browser cookies: ': 'Browser cookies: ',
+      'Profil Firefox: ': 'Firefox profile: ',
       'Download gagal (exit ': 'Download failed (exit ',
       '. Cek URL dan koneksi internet.': '. Check the URL and your internet connection.'
     }
@@ -550,6 +552,10 @@ async function api(path, method, body) {
 
 async function loadTools() {
   try { paintTools(await api('/api/tools')); } catch (e) {}
+}
+
+function toggleBrowserProfile() {
+  $('browserProfile').style.display = $('browser').value === 'firefox' ? '' : 'none';
 }
 
 function fmtDuration(sec) {
@@ -659,6 +665,7 @@ async function start() {
       quality: $('quality').value,
       folder: $('folder').value.trim(),
       browser: $('browser').value,
+      browserProfile: $('browserProfile').value.trim(),
     });
     $('doneCard').style.display = 'none';
     $('progressCard').style.display = 'block';
@@ -796,6 +803,7 @@ $('searchInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') sea
 let saved = 'id';
 try { saved = localStorage.getItem('tvyd-lang') || 'id'; } catch (e) {}
 setLang(saved);
+toggleBrowserProfile();
 loadTools();
 poll();
 </script>
