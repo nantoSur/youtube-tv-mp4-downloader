@@ -308,6 +308,18 @@
         <label for="folder" data-i18n="lblFolder">Folder tujuan (kosongkan = folder hasil instalasi)</label>
         <input id="folder" type="text" placeholder="Folder hasil instalasi" spellcheck="false">
       </div>
+      <div>
+        <label for="browser" data-i18n="lblBrowser">Cookies browser (jika video minta login)</label>
+        <select id="browser">
+          <option value="" selected data-i18n="browserNone">Mati</option>
+          <option value="chrome" data-i18n="browserChrome">Chrome</option>
+          <option value="edge" data-i18n="browserEdge">Edge</option>
+          <option value="firefox" data-i18n="browserFirefox">Firefox</option>
+          <option value="brave" data-i18n="browserBrave">Brave</option>
+          <option value="opera" data-i18n="browserOpera">Opera</option>
+          <option value="vivaldi" data-i18n="browserVivaldi">Vivaldi</option>
+        </select>
+      </div>
     </div>
     <div class="btns">
       <button class="primary" id="btnStart" onclick="start()" data-i18n="btnDownload">Download MP4 untuk TV</button>
@@ -353,6 +365,8 @@ const I18N = {
     lblUrl: 'URL Video YouTube', urlPlaceholder: 'https://www.youtube.com/watch?v=...',
     lblQuality: 'Kualitas', q2160: '2160p 4K Ultra HD (file besar)', q720: '720p HD (disarankan untuk TV)', qBest: 'Kualitas terbaik',
     lblFolder: 'Folder tujuan (kosongkan = folder hasil instalasi)',
+    lblBrowser: 'Cookies browser (jika video minta login)', browserNone: 'Mati',
+    browserChrome: 'Chrome', browserEdge: 'Edge', browserFirefox: 'Firefox', browserBrave: 'Brave', browserOpera: 'Opera', browserVivaldi: 'Vivaldi',
     btnDownload: 'Download MP4 untuk TV', btnCancel: 'Batalkan',
     phaseInit: 'Menyiapkan...',
     doneTitle: 'Download selesai — file siap diputar di TV',
@@ -379,6 +393,8 @@ const I18N = {
     lblUrl: 'YouTube video URL', urlPlaceholder: 'https://www.youtube.com/watch?v=...',
     lblQuality: 'Quality', q2160: '2160p 4K Ultra HD (large file)', q720: '720p HD (recommended for TV)', qBest: 'Best quality',
     lblFolder: 'Destination folder (blank = folder chosen at install)',
+    lblBrowser: 'Browser cookies (if a video asks for login)', browserNone: 'Off',
+    browserChrome: 'Chrome', browserEdge: 'Edge', browserFirefox: 'Firefox', browserBrave: 'Brave', browserOpera: 'Opera', browserVivaldi: 'Vivaldi',
     btnDownload: 'Download MP4 for TV', btnCancel: 'Cancel',
     phaseInit: 'Preparing...',
     doneTitle: 'Download complete — the file is ready for your TV',
@@ -438,6 +454,7 @@ const I18N = {
       'Codec terdeteksi: ': 'Codecs detected: ',
       'yt-dlp terupdate ke versi ': 'yt-dlp updated to version ',
       'Kualitas: ': 'Quality: ',
+      'Browser cookies: ': 'Browser cookies: ',
       'Download gagal (exit ': 'Download failed (exit ',
       '. Cek URL dan koneksi internet.': '. Check the URL and your internet connection.'
     }
@@ -641,6 +658,7 @@ async function start() {
       url: url,
       quality: $('quality').value,
       folder: $('folder').value.trim(),
+      browser: $('browser').value,
     });
     $('doneCard').style.display = 'none';
     $('progressCard').style.display = 'block';

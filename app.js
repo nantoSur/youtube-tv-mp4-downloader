@@ -21,6 +21,8 @@ const QUALITY_FORMATS = {
   'best': 'bv*[vcodec^=avc1]+ba[acodec^=mp4a]/bv*+ba/b',
 };
 
+const VALID_BROWSERS = new Set(['chrome', 'edge', 'firefox', 'brave', 'opera', 'vivaldi', 'chromium']);
+
 let ffmpegPath = null;
 let ffprobePath = null;
 let ytdlpVersion = null;
@@ -289,6 +291,7 @@ function startDownload(body) {
   const url = (body.url || '').trim();
   const quality = QUALITY_FORMATS[body.quality] ? body.quality : '720';
   const folder = (body.folder || '').trim() || defaultFolder();
+  const browser = VALID_BROWSERS.has(body.browser) ? body.browser : '';
 
   let parsed;
   try { parsed = new URL(url); } catch (e) { return { error: 'URL tidak valid' }; }
@@ -324,6 +327,7 @@ function startDownload(body) {
     '--newline',
     '--no-playlist',
     '--ignore-config',
+    ...(browser ? ['--cookies-from-browser', browser] : []),
     '--js-runtimes', 'node',
     '--merge-output-format', 'mp4',
     '--ffmpeg-location', path.dirname(ffmpegPath),
@@ -333,6 +337,7 @@ function startDownload(body) {
   ];
 
   log('Kualitas: ' + quality + (quality === 'best' ? '' : 'p') + ' | Folder: ' + folder);
+  if (browser) log('Browser cookies: ' + browser);
 
   child = spawn(YTDLP, args, { windowsHide: true });
 
